@@ -1,100 +1,198 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  Mountain,
+  ShieldCheck,
+  Compass,
+  Briefcase,
+  CalendarCheck,
+  ArrowRight,
+  BadgeCheck,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+const modules = [
+  {
+    icon: ShieldCheck,
+    title: "Logbook",
+    description:
+      "A verifiable professional record. Upload certifications, log activity hours, and export a portable portfolio that travels with you.",
+  },
+  {
+    icon: Compass,
+    title: "Route Card",
+    description:
+      "A clear map of your career pathway. See the certs, hours, and experience that separate you from your next qualification.",
+  },
+  {
+    icon: Briefcase,
+    title: "Base Camp",
+    description:
+      "A structured marketplace for talent. Providers post jobs and see only eligible facilitators; bookings need double opt-in.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Camp Operations",
+    description:
+      "Provider tooling for camp schedules, participant manifests, and team readiness — with authorization guardrails built in.",
+  },
+];
+
+const audiences = [
+  {
+    label: "For Facilitators",
+    headline: "One profile that proves your experience.",
+    points: [
+      "Verified certs and logged hours in one place",
+      "Portable record — zero lock-in, export anytime",
+      "Get booked on verified skill, not network speed",
+    ],
+  },
+  {
+    label: "For Providers",
+    headline: "Hire qualified staff with confidence.",
+    points: [
+      "See only facilitators who are eligible and available",
+      "Book freelance staff in under five minutes",
+      "Know your team's readiness without chasing individuals",
+    ],
+  },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+          <div className="flex items-center gap-2 font-semibold">
+            <Mountain className="h-5 w-5" />
+            <span>Belay</span>
+          </div>
+          <nav className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="#modules">Product</Link>
+            </Button>
+            <Button size="sm" asChild>
+              <Link href="#get-started">Get started</Link>
+            </Button>
+          </nav>
         </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="mx-auto w-full max-w-6xl px-6 py-24 text-center">
+          <Badge variant="secondary" className="mb-6">
+            Singapore Outdoor Adventure Education
+          </Badge>
+          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+            The professional backbone for outdoor adventure educators
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
+            Belay is where facilitators build verifiable careers and providers
+            hire with confidence — replacing WhatsApp threads and paper records
+            with one portable professional standard.
+          </p>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <Button size="lg" asChild>
+              <Link href="#get-started">
+                Get started
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="#modules">Explore the product</Link>
+            </Button>
+          </div>
+        </section>
+
+        {/* Modules */}
+        <section id="modules" className="border-t bg-muted/30">
+          <div className="mx-auto w-full max-w-6xl px-6 py-20">
+            <h2 className="text-center text-3xl font-bold tracking-tight">
+              Four modules, one professional record
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
+              From your first certification to a fully staffed camp, Belay covers
+              the full lifecycle.
+            </p>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+              {modules.map((m) => (
+                <Card key={m.title}>
+                  <CardHeader>
+                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                      <m.icon className="h-5 w-5" />
+                    </div>
+                    <CardTitle>{m.title}</CardTitle>
+                    <CardDescription>{m.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Audiences */}
+        <section className="mx-auto w-full max-w-6xl px-6 py-20">
+          <div className="grid gap-6 md:grid-cols-2">
+            {audiences.map((a) => (
+              <Card key={a.label}>
+                <CardHeader>
+                  <Badge variant="outline" className="w-fit">
+                    {a.label}
+                  </Badge>
+                  <CardTitle className="mt-2 text-2xl">{a.headline}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {a.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm">
+                        <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section id="get-started" className="border-t bg-muted/30">
+          <div className="mx-auto w-full max-w-3xl px-6 py-20 text-center">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Built for Singapore&apos;s OAE sector
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              ~600 facilitators. ~40 providers. One shared professional standard.
+              This is the project scaffold — modules ship in phases per the
+              product roadmap.
+            </p>
+            <div className="mt-8">
+              <Button size="lg" asChild>
+                <Link href="https://github.com/FittraSyaifullah/belay">
+                  View on GitHub
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="border-t">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 text-sm text-muted-foreground">
+          <span>Belay</span>
+          <span>MVP scaffold · {new Date().getFullYear()}</span>
+        </div>
       </footer>
     </div>
   );
